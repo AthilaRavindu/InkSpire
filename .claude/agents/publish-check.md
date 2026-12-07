@@ -16,7 +16,6 @@ front matter and serve the file raw, at HTTP 200, invisible to uptime checks.
 It broke every page here for three weeks.
 
 ```
-cd "/d/Brainstoming/Pinterest WEB"
 for f in *.html *.xml *.txt _layouts/*.html _includes/*.html; do
   [ -f "$f" ] || continue
   head -c 3 "$f" | grep -q $'\xef\xbb\xbf' && echo "BOM: $f"
@@ -57,7 +56,6 @@ the URLs as needing a human look rather than passing them.
 
 - `_includes/analytics.html` is included by the layouts that render pages
 - `google_analytics` in `_config.yml` is `G-CMR2PS9721`
-- `pinterest_verify` is still populated
 - `robots.txt` does not disallow the site, and `feed.xml` parses as XML
 
 ## Report

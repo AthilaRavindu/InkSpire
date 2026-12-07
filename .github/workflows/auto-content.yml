@@ -29,11 +29,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python .github/scripts/generate_post.py
 
-      - name: Generate Pinterest pin pack
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python .github/scripts/generate_pins.py
-
       - name: Commit new content
         run: |
           git config --global user.name "Inkspire Bot"

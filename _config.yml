@@ -1,22 +1,16 @@
 title: Inkspire
 description: >-
   Your destination for tattoo inspiration, style guides,
-  and artist resources — powered by 50K monthly Pinterest views.
+  and artist resources.
 url: "https://athilaravindu.github.io"
 baseurl: "/InkSpire"
 author: Inkspire Editorial
 email: buildsenseit@gmail.com
 twitter_username: inkspire
-pinterest_username: PinTastic00
 
 # Paste the Measurement ID from Google Analytics (looks like G-XXXXXXXXXX).
 # Analytics stays off entirely while this is empty.
 google_analytics: "G-CMR2PS9721"
-
-# Paste the content value Pinterest gives you under
-# Settings > Claimed accounts > Claim website > Add HTML tag.
-# Only the content value, not the whole <meta> tag.
-pinterest_verify: "1ec3d46a80dc0b624bf3d7178bb638fd"
 
 # Build settings
 markdown: kramdown

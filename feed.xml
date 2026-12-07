@@ -4,9 +4,9 @@ permalink: /feed.xml
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  RSS 2.0, deliberately not Atom: Pinterest's auto-publish supports RSS 2.*
-  and 1.* only. Each item carries the hero image as both an enclosure and a
-  media:content element, because Pinterest needs an image to build a Pin.
+  RSS 2.0 rather than Atom, kept for the widest reader and aggregator support.
+  Each item carries the hero image as both an enclosure and a media:content
+  element so that anything consuming this feed can render a thumbnail.
 -->
 <rss version="2.0"
      xmlns:media="http://search.yahoo.com/mrss/"
