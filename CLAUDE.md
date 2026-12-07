@@ -60,3 +60,22 @@ updated: "2026-12-07"
 Body is raw HTML — `<p>` and `<h2>`, no Markdown. British spelling
 ("colour", "watercolour"). Warm, direct, second person. Do not open an article
 by restating its own title.
+
+## The business
+
+The site exists to earn money and currently earns close to nothing.
+
+- Traffic comes from Pinterest (`PinTastic00`, ~50-57K monthly impressions),
+  not Google. Pages are written for a reader who already clicked.
+- Revenue is Amazon Associates, tag `inkspiretatto-20`. AdSense is planned but
+  not applied for.
+- `affiliate_click` and `article_finished` fire from `_includes/analytics.html`
+  but are **not yet marked as key events** in the GA4 UI, so conversion is
+  invisible. GA will not list an event until it has fired once.
+- October 2026: 57K impressions, 1,698 pin clicks, **2 outbound clicks** — the
+  pins carried no destination links. Pin links are set per pin at creation and
+  are not applied retroactively. The funnel is severed before the site, so when
+  revenue is flat, check outbound clicks first.
+
+The owner is not a developer: give UI-level steps, name the button. State costs
+unprompted, and mark every recommendation automatic or manual.
