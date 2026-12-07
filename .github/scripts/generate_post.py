@@ -117,24 +117,42 @@ def image_is_live(url):
     Neither check can tell whether the photo still shows a tattoo -- that is why
     every URL in this file was opened and looked at by hand.
     """
-    try:
-        response = requests.head(url, timeout=15, allow_redirects=True)
-        if response.status_code != 200:
-            return False
-        return response.headers.get("Content-Type", "").startswith("image/")
-    except Exception:
-        return True  # a network blip should not block the weekly post
+    for attempt in range(3):
+        try:
+            response = requests.head(url, timeout=15, allow_redirects=True)
+            if response.status_code != 200:
+                return False
+            return response.headers.get("Content-Type", "").startswith("image/")
+        except Exception:
+            if attempt < 2:
+                time.sleep(5)
+
+    # Three failures in a row: treat the image as unusable. This used to return
+    # True so a network blip could not block the weekly post, but that meant a
+    # genuinely dead URL was published as a live one. Failing closed costs us a
+    # fallback image; failing open costs us a wrong picture on a public page.
+    print(f"Could not verify {url} after 3 attempts — treating as rotted")
+    return False
 
 
 # Every URL in TOPIC_POOL and below has been opened and looked at. That is the
 # only check that works here. Keyword search was tried and abandoned: the
 # public-domain pools return a canoe for "traditional tattoo", a digital skull
 # for "tattoo artist" and a basket of sweet potatoes for "getting a tattoo".
+# Each fallback carries its OWN alt text. Substituting a picture while keeping
+# the old description is a guaranteed mismatch, and alt text is what a screen
+# reader and a search engine actually read.
+#
+# A fifth fallback (flickr 52302686837) was removed: its Flickr page is
+# login-gated, so the licence cannot be verified, and the frame is dominated by
+# a wine bottle and glass — poor company for articles about healing skin.
 FALLBACK_IMAGES = [
-    "https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1400&q=80",
-    "https://images.unsplash.com/photo-1552627019-947c3789ffb5?auto=format&fit=crop&w=1400&q=80",
-    "https://live.staticflickr.com/65535/52302686837_bddd4d7f59_b.jpg",
-    "https://live.staticflickr.com/7548/16058781110_029032b185_b.jpg",
+    ("https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1400&q=80",
+     "tattoo artist outlining a forearm piece in a studio"),
+    ("https://images.unsplash.com/photo-1552627019-947c3789ffb5?auto=format&fit=crop&w=1400&q=80",
+     "black and grey tattoo work on an arm"),
+    ("https://live.staticflickr.com/7548/16058781110_029032b185_b.jpg",
+     "tattoo artist reworking an existing forearm piece"),
 ]
 
 
@@ -144,9 +162,10 @@ def resolve_hero(topic):
     if image_is_live(hero_image):
         return topic
     pool = random.sample(FALLBACK_IMAGES, len(FALLBACK_IMAGES))
-    url = next((u for u in pool if image_is_live(u)), pool[0])
+    url, alt = next(((u, a) for u, a in pool if image_is_live(u)), pool[0])
     print(f"Hero for '{slug}' has rotted — substituting a fallback")
-    return (title, slug, tag, read_time, category, url, hero_alt)
+    # The alt text travels with the image, never with the old topic.
+    return (title, slug, tag, read_time, category, url, alt)
 
 
 def pick_topic():
@@ -299,7 +318,15 @@ DESCRIPTION: [text]"""
 
 def add_to_homepage(topic, excerpt, keep=6):
     """Without a homepage link a new article is an orphan page: readers cannot
-    reach it and search engines heavily discount it."""
+    reach it and search engines heavily discount it.
+
+    This function trims the homepage to the `keep` newest cards, which used to
+    orphan the guides it evicted — two pages had no inbound link from anywhere
+    on the site. articles.html lists every page with `layout: article`
+    automatically and is now linked from the homepage and from every article
+    footer, so an evicted card is demoted rather than stranded. Keep that link
+    in place if you change this.
+    """
     title, slug, tag, read_time, category, hero_image, hero_alt = topic
 
     with open("index.html", encoding="utf-8") as f:
