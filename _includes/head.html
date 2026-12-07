@@ -1,5 +1,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b52019'/><text x='16' y='23' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='18' font-weight='900' fill='white' letter-spacing='-1'>IS</text></svg>">
 {% seo %}
+{%- if site.pinterest_verify %}
+<meta name="p:domain_verify" content="{{ site.pinterest_verify }}">
+{%- endif %}
 <meta property="og:image" content="{{ page.hero_image | default: site.url | append: site.baseurl | append: '/assets/og-default.jpg' }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
