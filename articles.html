@@ -1,48 +1,98 @@
 ---
 layout: default
 title: "All Tattoo Guides"
-description: "Every guide on Inkspire — tattoo styles, aftercare, placement, artist advice, and trends, in one place."
+description: "Browse Inkspire's tattoo guides covering styles, aftercare, placement, pricing, artist advice and design inspiration."
 ---
 
-<nav class="page-nav">
-  <a href="{{ site.baseurl }}/" class="nav-brand">INK<span>SPIRE</span></a>
-  <a href="{{ site.baseurl }}/" class="nav-back">← Back to Inkspire</a>
-</nav>
-
-<div class="archive-wrap">
-  <div class="page-tag">Knowledge Hub</div>
-  <h1 class="page-title">ALL GUIDES</h1>
-  <p class="archive-intro">Every tattoo guide we've published — styles, aftercare, placement, pricing, and artist advice.</p>
-
-  {%- comment -%}
-  Liquid's sort drops entries whose key is nil, so an article missing a date
-  would disappear from this list silently. Dated ones are sorted newest first,
-  then any undated ones are appended rather than lost.
-  {%- endcomment -%}
-  {% assign all_guides = site.pages | where: "layout", "article" %}
-  {% assign dated = all_guides | where_exp: "g", "g.date" | sort: "date" | reverse %}
-  {% assign undated = all_guides | where_exp: "g", "g.date == nil" %}
-  {% assign guides = dated | concat: undated %}
-  <div class="blog-grid">
-    {% for guide in guides %}
-    <article class="blog-card">
-      <div class="blog-thumb">
-        <img src="{{ guide.hero_image | replace: 'w=1400', 'w=600&h=340' }}" alt="{{ guide.hero_alt }}" loading="lazy">
-      </div>
-      <div class="blog-body">
-        <div class="blog-tag">{{ guide.article_tag }}</div>
-        <h3 class="blog-title">{{ guide.title | upcase }}</h3>
-        <p class="blog-excerpt">{{ guide.description | truncate: 145 }}</p>
-        <div class="blog-footer">
-          <div class="blog-meta"><span>{{ guide.read_time }}</span><span>·</span><span>{{ guide.category }}</span></div>
-          <a href="{{ site.baseurl }}{{ guide.url }}" class="blog-read">Read →</a>
-        </div>
-      </div>
-    </article>
-    {% endfor %}
+<header class="ink-header ink-inner-header">
+  <div class="ink-header-inner">
+    <a class="ink-wordmark" href="{{ site.baseurl }}/" aria-label="Inkspire home">INK<span>SPIRE</span><i aria-hidden="true">✳</i></a>
+    <nav class="ink-main-nav" aria-label="Main navigation">
+      <a href="{{ site.baseurl }}/">Home</a>
+      <a href="{{ site.baseurl }}/articles.html" aria-current="page">Guide library</a>
+      <a href="{{ site.baseurl }}/tattoo-cost-guide.html">Costs</a>
+      <a href="{{ site.baseurl }}/aftercare-guide.html">Aftercare</a>
+    </nav>
+    <a class="ink-header-cta" href="{{ site.baseurl }}/first-tattoo-prep.html">Start here <span aria-hidden="true">↗</span></a>
+    <details class="ink-mobile-menu">
+      <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation">
+        <a href="{{ site.baseurl }}/">Home</a><a href="{{ site.baseurl }}/articles.html">Guide library</a>
+        <a href="{{ site.baseurl }}/tattoo-cost-guide.html">Costs</a><a href="{{ site.baseurl }}/aftercare-guide.html">Aftercare</a>
+      </nav>
+    </details>
   </div>
-</div>
+</header>
 
-<footer class="page-footer">
-  <p>© 2025 Inkspire · <a href="{{ site.baseurl }}/">Home</a> · <a href="{{ site.baseurl }}/affiliate-disclosure.html">Affiliate Disclosure</a> · <a href="{{ site.baseurl }}/privacy-policy.html">Privacy Policy</a><br>As an Amazon Associate I earn from qualifying purchases.</p>
+<main class="ink-library-page">
+  <section class="ink-library-hero">
+    <p class="ink-kicker"><span class="ink-kicker-line"></span> The Inkspire reading room</p>
+    <h1>THE GUIDE<br><em>LIBRARY.</em></h1>
+    <p>Style, process, placement, cost and healing. Find the information you need, then make the decision that is right for you.</p>
+    <div class="ink-library-count"><span>01 / DISCOVER</span><span>Browse the full collection</span></div>
+  </section>
+
+  <section class="ink-library-content" aria-labelledby="library-heading">
+    <div class="ink-library-toolbar">
+      <div><p class="ink-eyebrow">All topics, one place</p><h2 id="library-heading">Explore the guides</h2></div>
+      <label class="ink-search-label" for="ink-guide-search">Search guides
+        <input id="ink-guide-search" type="search" placeholder="Try “aftercare” or “blackwork”" autocomplete="off">
+      </label>
+    </div>
+
+    {% assign all_guides = site.pages | where: "layout", "article" %}
+    {% assign dated = all_guides | where_exp: "g", "g.date" | sort: "date" | reverse %}
+    {% assign undated = all_guides | where_exp: "g", "g.date == nil" %}
+    {% assign guides = dated | concat: undated %}
+    <p class="ink-results-count" id="ink-results-count" aria-live="polite">Showing {{ guides.size }} guides</p>
+    <div class="ink-guide-grid ink-library-grid" id="ink-guide-grid">
+      {% for guide in guides %}
+      <article class="ink-guide-card" data-guide-search="{{ guide.title | escape }} {{ guide.description | escape }} {{ guide.category | escape }} {{ guide.article_tag | escape }}">
+        <a class="ink-guide-card-link" href="{{ site.baseurl }}{{ guide.url }}">
+          <span class="ink-guide-card-top"><span>{{ guide.article_tag | default: guide.category | default: "Tattoo guide" }}</span><span aria-hidden="true">↗</span></span>
+          <h2>{{ guide.title }}</h2>
+          <p>{{ guide.description | default: "Explore this practical tattoo guide from Inkspire." | truncate: 150 }}</p>
+          <span class="ink-guide-meta">{{ guide.read_time | default: "Guide" }}{% if guide.category %}<span aria-hidden="true"> · </span>{{ guide.category }}{% endif %}</span>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="ink-no-results" id="ink-no-results" hidden>No guides match that search. Try a broader term.</p>
+  </section>
+</main>
+
+<footer class="ink-footer">
+  <div class="ink-footer-top">
+    <a class="ink-wordmark ink-wordmark-footer" href="{{ site.baseurl }}/">INK<span>SPIRE</span><i aria-hidden="true">✳</i></a>
+    <p>Tattoo culture, explained with care.</p>
+    <a href="{{ site.baseurl }}/">Back to home ↗</a>
+  </div>
+  <div class="ink-footer-bottom">
+    <span>© {{ site.time | date: "%Y" }} Inkspire. All rights reserved.</span>
+    <nav aria-label="Legal and site links"><a href="{{ site.baseurl }}/affiliate-disclosure.html">Affiliate disclosure</a><a href="{{ site.baseurl }}/privacy-policy.html">Privacy policy</a><a href="{{ site.baseurl }}/terms-of-use.html">Terms of use</a></nav>
+    <span>As an Amazon Associate I earn from qualifying purchases.</span>
+  </div>
 </footer>
+
+<script>
+(function () {
+  var input = document.getElementById('ink-guide-search');
+  var grid = document.getElementById('ink-guide-grid');
+  var count = document.getElementById('ink-results-count');
+  var empty = document.getElementById('ink-no-results');
+  if (!input || !grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-guide-search]'));
+  function filterGuides() {
+    var query = input.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var match = !query || (card.getAttribute('data-guide-search') || '').toLowerCase().indexOf(query) !== -1;
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    count.textContent = 'Showing ' + visible + (visible === 1 ? ' guide' : ' guides');
+    empty.hidden = visible !== 0;
+  }
+  input.addEventListener('input', filterGuides);
+}());
+</script>
