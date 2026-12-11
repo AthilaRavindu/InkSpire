@@ -33,5 +33,11 @@ jobs:
       - name: Test the gate itself
         run: python .github/scripts/test_publish_gate.py
 
+      # An agent whose front matter does not parse is silently never loaded.
+      # post-reviewer.md shipped that way and nobody noticed, because nothing
+      # checked. This also fails if AGENTS.md stops documenting an agent.
+      - name: Validate the agent definitions
+        run: python .github/scripts/test_agent_definitions.py
+
       - name: Run the publish gate across the site
         run: python .github/scripts/publish_gate.py

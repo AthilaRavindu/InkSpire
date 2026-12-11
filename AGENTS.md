@@ -1,6 +1,6 @@
 # How Inkspire's agents work
 
-Seven agents, one deterministic gate, and one rule: **no agent publishes
+Nine agents, one deterministic gate, and one rule: **no agent publishes
 anything.** A human merges. This file says who does what, what they hand each
 other, and what to do when a stage fails.
 
@@ -72,7 +72,7 @@ before:
 
 ---
 
-## The seven agents
+## The nine agents
 
 | Agent | Stage it owns | Model | Can edit files? |
 |---|---|---|---|
@@ -80,6 +80,8 @@ before:
 | `content-strategist` | research and planning | opus | plan only |
 | `article-writer` | drafting | opus | the new page |
 | `post-reviewer` | editorial review | opus | prose fixes |
+| `ui-ux-designer` | design system, layout, usability | opus | no |
+| `web-developer` | frontend implementation | opus | yes, with the gate |
 | `seo-auditor` | search-intent and linking review | sonnet | no |
 | `monetisation` | revenue and distribution | opus | yes, with the gate |
 | `publish-check` | technical sweep | sonnet | no |
@@ -87,11 +89,35 @@ before:
 Nothing in that table says "approve". No agent approves, merges, pushes to
 `main`, or applies to a programme with money attached.
 
----
-
-## The loop
+### The definitions are tested too
 
 ```
+python .github/scripts/test_agent_definitions.py
+```
+
+`post-reviewer.md` once shipped front matter that was never valid YAML - an
+unquoted `description` containing `"Auto: weekly content"` parses as a nested
+mapping - so Claude Code silently failed to load that agent for its whole
+life. Nothing noticed, because nothing checked. This script checks all nine
+for BOMs, unparseable front matter, a `name` that disagrees with the filename,
+unknown tools, a read-only agent handed `Write`, a stub body, and any agent
+this file forgets to document. It self-tests on twelve broken definitions
+first, so a checker that has stopped checking fails loudly instead of printing
+nine ticks.
+
+Stdlib only, like the gate, so CI needs no extra install.
+
+---
+
+## Two loops, one merge
+
+There is a **content** loop and a **build** loop. They share the gate, the
+reviewers and the rule that a person merges. Run the one the task needs - a
+CSS fix does not need a content brief, and a new guide does not need a design
+spec.
+
+```
+CONTENT
   search-performance ──► content-strategist ──► article-writer
    (CSV export)          (CONTENT-PLAN.md)      (one .html + gate pass)
          ▲                                              │
@@ -99,11 +125,24 @@ Nothing in that table says "approve". No agent approves, merges, pushes to
          │                 ┌──────────────────── post-reviewer
          │                 │                     (merge verdict)
          │                 ▼
-         └──────── YOU MERGE THE PULL REQUEST
-                          │
-                 seo-auditor · monetisation · publish-check
-                   (run against what is live, any time)
+         └──────── YOU MERGE THE PULL REQUEST ◄──────────┐
+                          ▲                             │
+BUILD                     │                             │
+  ui-ux-designer ──► web-developer ──► ui-ux-designer ───┘
+   (spec +            (implementation    (approved /
+    acceptance         + evidence)        approved after fixes /
+    criteria)              │              not approved)
+         ▲                 │
+         └── revisions ────┘
+
+  ANY TIME, against what is live:
+  seo-auditor · monetisation · publish-check
 ```
+
+**The build loop has exactly one cycle of revisions before it escalates.** If
+`ui-ux-designer` rejects the same implementation twice, the specification is
+the problem, not the code. Stop and ask the owner. Two agents passing a diff
+back and forth is how a session burns usage and produces nothing.
 
 ### Handoffs, precisely
 
@@ -134,12 +173,56 @@ Nothing in that table says "approve". No agent approves, merges, pushes to
   gate blocks by design, so an unverified image cannot reach a reader by
   accident.
 
-**4. `post-reviewer` → you**
+**4. `ui-ux-designer` → `web-developer`**
+- **In:** a design request, or an `seo-auditor` finding whose cause is a
+  layout.
+- **Out:** one short specification - tokens, component structure, the 360px
+  layout and the desktop one, every interactive state, the accessibility
+  requirements, what must not change - plus acceptance criteria written so
+  that somebody other than the designer can answer each one yes or no.
+- **Fails when:** the criterion is visual and nothing here can see a page.
+  There is no Playwright, no Lighthouse and no screenshot tool, and `WebFetch`
+  returns text, not pixels - tested on 11 Dec 2026, when it could confirm the
+  live homepage's structure and could not determine whether the design was
+  dark or light. The criterion still gets written; it is marked
+  `UNVERIFIED - VISUAL QA NOT RUN` and handed to the owner with the steps.
+
+**5. `web-developer` → `ui-ux-designer`**
+- **In:** the specification and its acceptance criteria.
+- **Out:** small increments on the existing feature branch, plus evidence -
+  the gate's exit code with error and warning counts before and after, the
+  gate's own tests, `git diff --stat`, a BOM check, and each acceptance
+  criterion marked met, not met, or unverified-and-why.
+- **Fails when:** a criterion cannot be checked without a browser or a Jekyll
+  build. It says so rather than reporting it as passed. An HTTP 200 is never
+  evidence - every serious failure this site has had returned 200 while broken.
+- **Then:** `publish-check` and `seo-auditor` run before anything is called
+  ready. `publish-check` validates independently of the developer;
+  `seo-auditor` confirms no layout change moved a title, heading, canonical or
+  internal link.
+
+**6. `post-reviewer` → you**
 - **In:** an open pull request, or a `bot/weekly-*` branch.
 - **Out:** one of three verdicts — **merge**, **merge after these fixes**, or
   **do not merge** — then findings worst-first, then what it could not verify.
 - **Fails when:** no bot pull request is open. It stops and says so rather
   than re-reviewing last week's article, which costs usage for nothing.
+
+### The release order
+
+Adapt it to the task; do not perform stages a task does not need.
+
+| # | Stage | Agent | Gives |
+|---|---|---|---|
+| 1 | evidence and opportunity | `search-performance`, `seo-auditor` | what to work on, and why |
+| 2 | experience and visual system | `ui-ux-designer` | spec + acceptance criteria |
+| 3 | implementation | `web-developer` | the change + evidence |
+| 4 | content | `article-writer` | one guide from a brief |
+| 5 | editorial review | `post-reviewer` | merge verdict on prose and images |
+| 6 | commercial review | `monetisation` | affiliate placement and disclosure |
+| 7 | search validation | `seo-auditor` | metadata, links, canonicals, headings |
+| 8 | technical validation | `publish-check` | the gate, independently run |
+| 9 | approval | **the owner** | the merge |
 
 Only the gate is re-run after an agent edits a file. **An agent's own opinion
 of its own work is never the check** — that is why the gate is a separate,
@@ -223,6 +306,13 @@ secret, GA4 `G-CMR2PS9721`, Search Console verified for
   damage.
 - **Ruby and Bundler locally**, for `bundle exec jekyll serve`. Nothing here
   can build the site, so no agent can honestly tell you a page renders.
+- **A browser, or screenshot or automation tooling**, for any visual check.
+  There is no Playwright and no Lighthouse here, and `WebFetch` returns a page
+  as text - it cannot see a colour, a spacing or a breakpoint. Until that
+  exists, `ui-ux-designer` and `web-developer` can verify structure and
+  compute contrast ratios from the CSS, and **visual QA stays unverified.**
+  Both are required to print that in plain words rather than implying they
+  looked.
 
 **Deliberately not used:** any paid keyword tool, any analytics API, any
 server or database. This site runs on free tiers only, and no agent may

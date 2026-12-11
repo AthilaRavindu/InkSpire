@@ -67,7 +67,9 @@ build a growth plan that depends on Pinterest volume.
 - `.github/workflows/verify-site.yml` — runs the gate on push, PR and dispatch
 - `.github/workflows/auto-content.yml` — the weekly job. Gates, then opens a
   pull request. It must never push to `main` again.
-- `AGENTS.md` — the seven agents, who hands what to whom, and how to recover
+- `.github/scripts/test_agent_definitions.py` — validates all nine agent
+  definitions. Stdlib only. Run it after editing one
+- `AGENTS.md` — the nine agents, who hands what to whom, and how to recover
   when a stage fails
 - `CONTENT-PLAN.md` — the ranked queue and the briefs, owned by
   `content-strategist`
