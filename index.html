@@ -46,6 +46,16 @@ description: "Explore tattoo styles, design ideas, realistic costs, artist advic
     <div class="ink-hero-mark" aria-hidden="true">I<span>S</span></div>
   </section>
 
+  {% assign band = site.pages | where: "url", "/back-tattoo-guide.html" | first %}
+  {% if band.hero_image %}
+  <section class="ink-hero-band" aria-label="Featured tattoo photography">
+    <figure class="ink-band-figure">
+      <img src="{{ band.hero_image }}" alt="{{ band.hero_alt | default: 'Tattoo work photographed for Inkspire' | escape }}" loading="eager" width="1400" height="500">
+      <figcaption>{{ band.hero_alt | default: "Tattoo work photographed for Inkspire" | escape }} &middot; <a href="{{ site.baseurl }}{{ band.url }}">Read the back tattoo guide &#8599;</a></figcaption>
+    </figure>
+  </section>
+  {% endif %}
+
   <section class="ink-intro-band" aria-label="About Inkspire">
     <p>Less guesswork. <strong>Better-informed decisions.</strong></p>
     <span>Practical reading for the art you carry.</span>
@@ -59,9 +69,13 @@ description: "Explore tattoo styles, design ideas, realistic costs, artist advic
       </div>
       <a class="ink-arrow-link" href="{{ site.baseurl }}/articles.html">Browse every guide <span aria-hidden="true">↗</span></a>
     </div>
+    {% assign g_first = site.pages | where: "url", "/first-tattoo-prep.html" | first %}
+    {% assign g_cost = site.pages | where: "url", "/tattoo-cost-guide.html" | first %}
+    {% assign g_care = site.pages | where: "url", "/aftercare-guide.html" | first %}
     <div class="ink-feature-grid">
       <a class="ink-feature-card ink-feature-card-dark" href="{{ site.baseurl }}/first-tattoo-prep.html">
         <span class="ink-card-index">01 / BEFORE THE NEEDLE</span>
+        {% if g_first.hero_image %}<span class="ink-card-thumb"><img src="{{ g_first.hero_image }}" alt="{{ g_first.hero_alt | default: '' | escape }}" loading="lazy" width="520" height="292"></span>{% endif %}
         <span class="ink-card-symbol" aria-hidden="true">✳</span>
         <span class="ink-card-title">Your first tattoo</span>
         <span class="ink-card-copy">What to think through before the appointment, from preparation to the questions worth asking.</span>
@@ -69,6 +83,7 @@ description: "Explore tattoo styles, design ideas, realistic costs, artist advic
       </a>
       <a class="ink-feature-card" href="{{ site.baseurl }}/tattoo-cost-guide.html">
         <span class="ink-card-index">02 / BUDGETING</span>
+        {% if g_cost.hero_image %}<span class="ink-card-thumb"><img src="{{ g_cost.hero_image }}" alt="{{ g_cost.hero_alt | default: '' | escape }}" loading="lazy" width="520" height="292"></span>{% endif %}
         <span class="ink-card-symbol" aria-hidden="true">＄</span>
         <span class="ink-card-title">Understand tattoo costs</span>
         <span class="ink-card-copy">Shop minimums, hourly rates, deposits and the expenses that can be easy to miss.</span>
@@ -76,6 +91,7 @@ description: "Explore tattoo styles, design ideas, realistic costs, artist advic
       </a>
       <a class="ink-feature-card" href="{{ site.baseurl }}/aftercare-guide.html">
         <span class="ink-card-index">03 / HEALING</span>
+        {% if g_care.hero_image %}<span class="ink-card-thumb"><img src="{{ g_care.hero_image }}" alt="{{ g_care.hero_alt | default: '' | escape }}" loading="lazy" width="520" height="292"></span>{% endif %}
         <span class="ink-card-symbol" aria-hidden="true">◌</span>
         <span class="ink-card-title">Aftercare, made clear</span>
         <span class="ink-card-copy">A practical starting point for caring for fresh ink and knowing when to seek professional advice.</span>
@@ -91,12 +107,17 @@ description: "Explore tattoo styles, design ideas, realistic costs, artist advic
       <p>Learn what separates the major approaches, how they age, and what to look for when comparing artists' portfolios.</p>
       <a class="ink-button ink-button-dark" href="{{ site.baseurl }}/articles.html">Explore all styles <span aria-hidden="true">↗</span></a>
     </div>
+      {% assign s_black = site.pages | where: "url", "/blackwork-tattoo-guide.html" | first %}
+      {% assign s_fine = site.pages | where: "url", "/fine-line-guide.html" | first %}
+      {% assign s_jap = site.pages | where: "url", "/japanese-tattoo-guide.html" | first %}
+      {% assign s_trad = site.pages | where: "url", "/traditional-vs-neo-traditional.html" | first %}
+      {% assign s_water = site.pages | where: "url", "/watercolour-tattoos.html" | first %}
     <div class="ink-style-list">
-      <a href="{{ site.baseurl }}/blackwork-tattoo-guide.html"><span class="ink-style-no">01</span><span><strong>Blackwork</strong><small>Bold contrast · Graphic forms</small></span><span class="ink-style-arrow">↗</span></a>
-      <a href="{{ site.baseurl }}/fine-line-guide.html"><span class="ink-style-no">02</span><span><strong>Fine line</strong><small>Delicate lines · Quiet detail</small></span><span class="ink-style-arrow">↗</span></a>
-      <a href="{{ site.baseurl }}/japanese-tattoo-guide.html"><span class="ink-style-no">03</span><span><strong>Japanese</strong><small>Composition · Symbolism</small></span><span class="ink-style-arrow">↗</span></a>
-      <a href="{{ site.baseurl }}/traditional-vs-neo-traditional.html"><span class="ink-style-no">04</span><span><strong>Traditional &amp; neo-traditional</strong><small>Classic structure · Modern detail</small></span><span class="ink-style-arrow">↗</span></a>
-      <a href="{{ site.baseurl }}/watercolour-tattoos.html"><span class="ink-style-no">05</span><span><strong>Watercolour</strong><small>Colour · Painterly effects</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/blackwork-tattoo-guide.html"><span class="ink-style-no">01</span>{% if s_black.hero_image %}<span class="ink-style-thumb"><img src="{{ s_black.hero_image }}" alt="{{ s_black.hero_alt | default: '' | escape }}" loading="lazy" width="148" height="148"></span>{% else %}<span class="ink-style-thumb"></span>{% endif %}<span><strong>Blackwork</strong><small>Bold contrast · Graphic forms</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/fine-line-guide.html"><span class="ink-style-no">02</span>{% if s_fine.hero_image %}<span class="ink-style-thumb"><img src="{{ s_fine.hero_image }}" alt="{{ s_fine.hero_alt | default: '' | escape }}" loading="lazy" width="148" height="148"></span>{% else %}<span class="ink-style-thumb"></span>{% endif %}<span><strong>Fine line</strong><small>Delicate lines · Quiet detail</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/japanese-tattoo-guide.html"><span class="ink-style-no">03</span>{% if s_jap.hero_image %}<span class="ink-style-thumb"><img src="{{ s_jap.hero_image }}" alt="{{ s_jap.hero_alt | default: '' | escape }}" loading="lazy" width="148" height="148"></span>{% else %}<span class="ink-style-thumb"></span>{% endif %}<span><strong>Japanese</strong><small>Composition · Symbolism</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/traditional-vs-neo-traditional.html"><span class="ink-style-no">04</span>{% if s_trad.hero_image %}<span class="ink-style-thumb"><img src="{{ s_trad.hero_image }}" alt="{{ s_trad.hero_alt | default: '' | escape }}" loading="lazy" width="148" height="148"></span>{% else %}<span class="ink-style-thumb"></span>{% endif %}<span><strong>Traditional &amp; neo-traditional</strong><small>Classic structure · Modern detail</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/watercolour-tattoos.html"><span class="ink-style-no">05</span>{% if s_water.hero_image %}<span class="ink-style-thumb"><img src="{{ s_water.hero_image }}" alt="{{ s_water.hero_alt | default: '' | escape }}" loading="lazy" width="148" height="148"></span>{% else %}<span class="ink-style-thumb"></span>{% endif %}<span><strong>Watercolour</strong><small>Colour · Painterly effects</small></span><span class="ink-style-arrow">↗</span></a>
     </div>
   </section>
 
@@ -113,7 +134,8 @@ description: "Explore tattoo styles, design ideas, realistic costs, artist advic
       <div class="ink-guide-grid">
         {% for guide in guides limit:6 %}
         <article class="ink-guide-card">
-          <a class="ink-guide-card-link" href="{{ site.baseurl }}{{ guide.url }}">
+          <a class="ink-guide-card-link ink-has-thumb" href="{{ site.baseurl }}{{ guide.url }}">
+            {% if guide.hero_image %}<span class="ink-card-thumb"><img src="{{ guide.hero_image }}" alt="{{ guide.hero_alt | default: '' | escape }}" loading="lazy" width="520" height="292"></span>{% endif %}
             <span class="ink-guide-card-top"><span>{{ guide.article_tag | default: guide.category | default: "Tattoo guide" }}</span><span aria-hidden="true">↗</span></span>
             <h3>{{ guide.title }}</h3>
             <p>{{ guide.description | default: "Explore this practical tattoo guide from Inkspire." | truncate: 132 }}</p>
