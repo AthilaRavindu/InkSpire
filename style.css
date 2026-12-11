@@ -517,3 +517,65 @@ summary:focus-visible,
   outline:2px solid currentColor;
   outline-offset:3px;
 }
+
+/* ============================================================
+   PHOTOGRAPHY
+   The dark-editorial redesign shipped index.html with 0 <img> tags, down
+   from 23, and articles.html with 0, down from 1. The site read as having
+   no pictures at all, because the homepage and the library are what you
+   land on. This restores them.
+
+   Every src below is a guide's own hero_image, pulled through Liquid. No
+   new image URL enters the site here, so nothing unviewed can arrive by
+   this route - which is the rule that exists because six pool images had
+   quietly become photographs of something else.
+
+   No text sits on top of a photograph anywhere in this block. That is
+   calculated, not stylistic: .ink-hero-bottom is #8c8b84, and over a
+   scrim dark enough to guarantee it 4.5:1 against a worst-case bright
+   photograph the photograph is no longer visible. A band keeps the hero's
+   existing ratios exactly as they are (16.62:1, 10.52:1, 7.78:1, 5.53:1).
+   ============================================================ */
+
+/* --- full-width photographic band, directly under the hero --- */
+.ink-hero-band { background:var(--ink-bg); padding-bottom:clamp(26px,4vw,50px); }
+.ink-band-figure { margin:0; }
+.ink-band-figure img { display:block; width:100%; height:clamp(230px,40vw,500px); object-fit:cover; object-position:center 35%; border-top:1px solid var(--ink-line); border-bottom:1px solid var(--ink-line); background:#1c1c1a; }
+.ink-band-figure figcaption { max-width:1320px; margin:0 auto; padding:15px clamp(20px,8vw,118px) 0; color:#8c8b84; font-family:var(--ink-sans); font-size:.66rem; letter-spacing:.11em; text-transform:uppercase; }
+.ink-band-figure figcaption a { color:var(--ink-paper); text-decoration:underline; text-underline-offset:3px; }
+
+/* --- card thumbnails ---
+   Contained rather than full-bleed, so they never depend on a card's own
+   padding and cannot leave a seam when a breakpoint changes it. */
+.ink-card-thumb { display:block; width:100%; overflow:hidden; background:#1c1c1a; border:1px solid var(--ink-line); }
+.ink-card-thumb img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+
+.ink-guide-card .ink-card-thumb { aspect-ratio:16/10; border-color:#d8d3ca; }
+.ink-guide-card:hover .ink-card-thumb img { transform:scale(1.04); }
+.ink-has-thumb .ink-card-thumb { margin-bottom:19px; }
+.ink-has-thumb h2, .ink-has-thumb h3 { margin-top:19px; }
+
+/* Feature cards sit on cream, so the thumb borrows the card's own hairline
+   and takes a fixed height - an aspect ratio on a third-width column makes
+   these cards very tall on top of their 355px minimum. */
+.ink-feature-card .ink-card-thumb { height:146px; border-color:#d2cdc3; margin:0 0 18px; }
+.ink-feature-card:hover .ink-card-thumb img { transform:scale(1.04); }
+.ink-feature-card .ink-card-symbol { margin:18px 0 16px; }
+
+/* --- style list: a square thumbnail between the number and the name --- */
+.ink-style-list > a { grid-template-columns:38px 74px 1fr 24px; }
+.ink-style-thumb { width:74px; aspect-ratio:1; overflow:hidden; background:#1c1c1a; border:1px solid #d2cdc3; }
+.ink-style-thumb img { display:block; width:100%; height:100%; object-fit:cover; }
+
+@media(max-width:700px) {
+  .ink-style-list > a { grid-template-columns:28px 56px 1fr 20px; gap:12px; }
+  .ink-style-thumb { width:56px; }
+  .ink-guide-card .ink-card-thumb { aspect-ratio:16/9; }
+}
+
+/* The site honours this twice already. A new transition must be covered. */
+@media(prefers-reduced-motion:reduce) {
+  .ink-card-thumb img { transition:none; }
+  .ink-guide-card:hover .ink-card-thumb img,
+  .ink-feature-card:hover .ink-card-thumb img { transform:none; }
+}

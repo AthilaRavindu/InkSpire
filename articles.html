@@ -48,7 +48,8 @@ description: "Browse Inkspire's tattoo guides covering styles, aftercare, placem
     <div class="ink-guide-grid ink-library-grid" id="ink-guide-grid">
       {% for guide in guides %}
       <article class="ink-guide-card" data-guide-search="{{ guide.title | escape }} {{ guide.description | escape }} {{ guide.category | escape }} {{ guide.article_tag | escape }}">
-        <a class="ink-guide-card-link" href="{{ site.baseurl }}{{ guide.url }}">
+        <a class="ink-guide-card-link ink-has-thumb" href="{{ site.baseurl }}{{ guide.url }}">
+          {% if guide.hero_image %}<span class="ink-card-thumb"><img src="{{ guide.hero_image }}" alt="{{ guide.hero_alt | default: '' | escape }}" loading="lazy" width="520" height="292"></span>{% endif %}
           <span class="ink-guide-card-top"><span>{{ guide.article_tag | default: guide.category | default: "Tattoo guide" }}</span><span aria-hidden="true">↗</span></span>
           <h2>{{ guide.title }}</h2>
           <p>{{ guide.description | default: "Explore this practical tattoo guide from Inkspire." | truncate: 150 }}</p>
