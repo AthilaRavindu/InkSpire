@@ -28,6 +28,7 @@ plugins:
 # Don't process these
 exclude:
   - README.md
+  - OVERVIEW.md
   - "*.sh"
   - Gemfile
   - Gemfile.lock
