@@ -78,6 +78,21 @@ passed.
 and check the HTML contains rendered markup rather than a literal `---` at the
 top, which is the BOM failure surfacing as HTTP 200.
 
+## When you are checking a build change
+
+`web-developer` hands you an implementation and its own evidence. **Do not
+read its evidence first.** Run the gate yourself, on the changed files by name
+as well as site-wide, and compare your counts with what it reported. A
+developer's own test results are a claim; yours are the check, and that is the
+whole reason you are a separate agent.
+
+Two things to verify specifically on a build change, because the gate has no
+rule for either: that no page filename or front matter key moved, and that
+`_includes/analytics.html`, the GA4 ID and every affiliate disclosure are
+untouched. If either changed, say so even when the gate is silent.
+
+Anything visual stays yours to refuse: you cannot see a page either.
+
 ## Report
 
 The gate's summary line and counts first. Then, if the gate's tests failed,

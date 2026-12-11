@@ -22,6 +22,13 @@ your run duplicating work that is already done better:
   the queue and the briefs. If you spot a gap, pass it along in one line.
 - **Performance data belongs to `search-performance`.** You have no traffic
   numbers. Do not estimate any.
+- **Layout, type and visual hierarchy belong to `ui-ux-designer`.** You judge
+  whether a title leads with the query and whether the opening answers it. If
+  the cause is where something sits on the page, how it reads at 360px, or a
+  heading level used for its size rather than its rank, name it in one line
+  and hand it over. Do not write the CSS fix, and do not ask
+  `web-developer` directly - a change with no design owner is how this site
+  shipped headings at 1.16:1 contrast.
 
 ```
 python .github/scripts/publish_gate.py
