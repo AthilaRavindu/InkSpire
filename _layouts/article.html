@@ -1,52 +1,79 @@
 ---
 layout: default
 ---
+{% assign modified_date = page.updated | default: page.date | date: "%Y-%m-%d" %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "{{ page.title | escape }}",
-  "description": "{{ page.description | escape }}",
-  "image": "{{ page.hero_image }}",
-  "author": {
-    "@type": "Organization",
-    "name": "Inkspire Editorial",
-    "url": "{{ site.url }}{{ site.baseurl }}"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Inkspire",
-    "url": "{{ site.url }}{{ site.baseurl }}"
-  },
-  "dateModified": "{{ page.updated | default: '2025-10-01' }}",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "{{ site.url }}{{ site.baseurl }}{{ page.url }}"
-  }
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "image": {{ page.hero_image | jsonify }},
+  "author": {"@type": "Organization", "name": "Inkspire Editorial", "url": {{ site.url | append: site.baseurl | jsonify }}},
+  "publisher": {"@type": "Organization", "name": "Inkspire", "url": {{ site.url | append: site.baseurl | jsonify }}},
+  "dateModified": {{ modified_date | jsonify }},
+  "datePublished": {{ page.date | date: "%Y-%m-%d" | jsonify }},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": {{ site.url | append: site.baseurl | append: page.url | jsonify }}}
 }
 </script>
-<nav class="page-nav">
-  <a href="{{ site.baseurl }}/" class="nav-brand">INK<span>SPIRE</span></a>
-  <a href="{{ site.baseurl }}/" class="nav-back">← Back to Inkspire</a>
-</nav>
 
-<img class="article-hero" src="{{ page.hero_image }}" alt="{{ page.hero_alt }}">
-
-<div class="article-wrap">
-  <div class="article-tag">{{ page.article_tag }}</div>
-  <h1 class="article-title">{{ page.title }}</h1>
-  <div class="article-meta">
-    <span>By Inkspire Editorial</span>
-    <span>·</span>
-    <span>{{ page.read_time }} read</span>
-    <span>·</span>
-    <span>{{ page.category }}</span>
+<header class="ink-header ink-inner-header">
+  <div class="ink-header-inner">
+    <a class="ink-wordmark" href="{{ site.baseurl }}/" aria-label="Inkspire home">INK<span>SPIRE</span><i aria-hidden="true">✳</i></a>
+    <nav class="ink-main-nav" aria-label="Main navigation">
+      <a href="{{ site.baseurl }}/articles.html">Guide library</a>
+      <a href="{{ site.baseurl }}/tattoo-cost-guide.html">Costs</a>
+      <a href="{{ site.baseurl }}/aftercare-guide.html">Aftercare</a>
+      <a href="{{ site.baseurl }}/first-tattoo-prep.html">First tattoo</a>
+    </nav>
+    <a class="ink-header-cta" href="{{ site.baseurl }}/articles.html">All guides <span aria-hidden="true">↗</span></a>
+    <details class="ink-mobile-menu">
+      <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation"><a href="{{ site.baseurl }}/">Home</a><a href="{{ site.baseurl }}/articles.html">Guide library</a><a href="{{ site.baseurl }}/tattoo-cost-guide.html">Costs</a><a href="{{ site.baseurl }}/aftercare-guide.html">Aftercare</a></nav>
+    </details>
   </div>
-  <div class="article-body">
-    {{ content }}
-  </div>
-</div>
+</header>
 
-<footer class="page-footer">
-  <p>© 2025 Inkspire · <a href="{{ site.baseurl }}/">Home</a> · <a href="{{ site.baseurl }}/articles.html">All Guides</a> · <a href="{{ site.baseurl }}/affiliate-disclosure.html">Affiliate Disclosure</a> · <a href="{{ site.baseurl }}/privacy-policy.html">Privacy Policy</a><br>As an Amazon Associate I earn from qualifying purchases.</p>
+<main class="ink-article-page">
+  <div class="ink-article-topline"><a href="{{ site.baseurl }}/articles.html">← All guides</a><span>{{ page.category | default: "Tattoo guide" }}</span></div>
+  {% if page.hero_image %}
+  <figure class="ink-article-hero">
+    <img src="{{ page.hero_image }}" alt="{{ page.hero_alt | default: page.title | escape }}" fetchpriority="high">
+    {% if page.hero_alt %}<figcaption>{{ page.hero_alt | escape }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <header class="ink-article-heading">
+    <p class="ink-eyebrow">{{ page.article_tag | default: page.category | default: "Inkspire guide" }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="ink-article-deck">{{ page.description }}</p>{% endif %}
+    <div class="ink-article-meta">
+      <span>Inkspire Editorial</span><span aria-hidden="true">/</span>
+      {% if page.read_time %}<span>{{ page.read_time }} read</span><span aria-hidden="true">/</span>{% endif %}
+      {% if page.updated %}<span>Updated {{ page.updated | date: "%B %-d, %Y" }}</span>{% elsif page.date %}<span>{{ page.date | date: "%B %-d, %Y" }}</span>{% endif %}
+    </div>
+  </header>
+  <div class="ink-article-layout">
+    <article class="article-body ink-article-body">
+      {{ content }}
+      <aside class="ink-article-end">
+        <p class="ink-eyebrow">Keep exploring</p>
+        <h2>One good question leads to another.</h2>
+        <p>Explore more practical guides before you make your next tattoo decision.</p>
+        <a class="ink-button ink-button-dark" href="{{ site.baseurl }}/articles.html">Browse all guides <span aria-hidden="true">↗</span></a>
+      </aside>
+    </article>
+  </div>
+</main>
+
+<footer class="ink-footer">
+  <div class="ink-footer-top">
+    <a class="ink-wordmark ink-wordmark-footer" href="{{ site.baseurl }}/">INK<span>SPIRE</span><i aria-hidden="true">✳</i></a>
+    <p>Tattoo culture, explained with care.</p>
+    <a href="{{ site.baseurl }}/articles.html">Explore the library ↗</a>
+  </div>
+  <div class="ink-footer-bottom">
+    <span>© {{ site.time | date: "%Y" }} Inkspire. All rights reserved.</span>
+    <nav aria-label="Legal and site links"><a href="{{ site.baseurl }}/affiliate-disclosure.html">Affiliate disclosure</a><a href="{{ site.baseurl }}/privacy-policy.html">Privacy policy</a><a href="{{ site.baseurl }}/terms-of-use.html">Terms of use</a></nav>
+    <span>As an Amazon Associate I earn from qualifying purchases.</span>
+  </div>
 </footer>

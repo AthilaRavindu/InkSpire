@@ -1,316 +1,151 @@
 ---
 layout: home
 title: "Tattoo Inspiration & Guides"
-description: "Tattoo inspiration, style guides and artist advice — from choosing a design to aftercare, in plain language."
+description: "Explore tattoo styles, design ideas, realistic costs, artist advice and aftercare with Inkspire's practical tattoo guides."
 ---
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b52019'/><text x='16' y='23' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='18' font-weight='900' fill='white' letter-spacing='-1'>IS</text></svg>">
 
-<nav class="site-nav" role="navigation" aria-label="Main navigation">
-  <div class="nav-inner">
-    <a href="index.html" class="logo-mark" aria-label="Inkspire home">
-      <div class="logo-icon">
-        <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="22" height="22">
-          <path d="M11 3L11 19M7 7Q11 3 15 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="11" cy="19" r="2.2" fill="#fff"/>
-          <line x1="7" y1="13" x2="15" y2="13" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="logo-text">INK<em>SPIRE</em></div>
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#styles">Styles</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#blog">Articles</a></li>
-      <li><a href="#shop">Shop</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-    <a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="nav-cta">Pinterest ↗</a>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">☰</button>
+<header class="ink-header">
+  <div class="ink-header-inner">
+    <a class="ink-wordmark" href="{{ site.baseurl }}/" aria-label="Inkspire home">INK<span>SPIRE</span><i aria-hidden="true">✳</i></a>
+    <nav class="ink-main-nav" aria-label="Main navigation">
+      <a href="{{ site.baseurl }}/articles.html">All guides</a>
+      <a href="{{ site.baseurl }}/#styles">Explore by interest</a>
+      <a href="{{ site.baseurl }}/tattoo-cost-guide.html">Costs</a>
+      <a href="{{ site.baseurl }}/aftercare-guide.html">Aftercare</a>
+    </nav>
+    <a class="ink-header-cta" href="{{ site.baseurl }}/articles.html">Find a guide <span aria-hidden="true">↗</span></a>
+    <details class="ink-mobile-menu">
+      <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation">
+        <a href="{{ site.baseurl }}/articles.html">All guides</a>
+        <a href="{{ site.baseurl }}/#styles">Explore by interest</a>
+        <a href="{{ site.baseurl }}/tattoo-cost-guide.html">Costs</a>
+        <a href="{{ site.baseurl }}/aftercare-guide.html">Aftercare</a>
+        <a href="{{ site.baseurl }}/affiliate-disclosure.html">Affiliate disclosure</a>
+      </nav>
+    </details>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero" aria-labelledby="heroHeading">
-  <img class="hero-photo" src="https://images.unsplash.com/photo-1557130641-1b14718f096a?auto=format&fit=crop&w=1600&q=80" alt="Dramatic black backpiece tattoo" loading="eager" fetchpriority="high">
-  <div class="hero-gradient" aria-hidden="true"></div>
-  <div class="hero-content">
-    <div class="hero-tag">Tattoo Guides · Styles, Costs &amp; Aftercare</div>
-    <h1 id="heroHeading">YOUR<br>SKIN<br><em>YOUR STORY</em></h1>
-    <p class="hero-sub">Discover every tattoo style, find artists who speak your language, and learn how to care for the art you carry forever.</p>
-    <div class="hero-actions">
-      <a href="#gallery" class="btn btn-primary">Explore Gallery</a>
-      <a href="#styles" class="btn btn-outline">Browse Styles</a>
+<main>
+  <section class="ink-hero" aria-labelledby="ink-hero-title">
+    <div class="ink-hero-grain" aria-hidden="true"></div>
+    <div class="ink-hero-inner">
+      <p class="ink-kicker"><span class="ink-kicker-line"></span> A field guide to tattoo culture</p>
+      <h1 id="ink-hero-title">Make it<br><em>mean something.</em></h1>
+      <p class="ink-hero-copy">Good tattoos start with good questions. Explore styles, understand the process, choose an artist and look after the work once it is yours.</p>
+      <div class="ink-hero-actions">
+        <a class="ink-button ink-button-light" href="{{ site.baseurl }}/articles.html">Explore the guide library <span aria-hidden="true">↗</span></a>
+        <a class="ink-text-link" href="{{ site.baseurl }}/first-tattoo-prep.html">Getting your first tattoo? <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ink-hero-bottom">
+        <span>STYLE / PROCESS / AFTERCARE</span>
+        <span>Independent tattoo guides · Free to read</span>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div><div class="hero-stat-num">16</div><div class="hero-stat-label">Guides</div></div>
-      <div><div class="hero-stat-num">12+</div><div class="hero-stat-label">Styles Covered</div></div>
-      <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Free to Read</div></div>
-    </div>
-  </div>
-</section>
+    <div class="ink-hero-mark" aria-hidden="true">I<span>S</span></div>
+  </section>
 
-<!-- TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>Blackwork</span><span>Traditional</span><span>Japanese Irezumi</span><span>Geometric</span><span>Watercolor</span><span>Neo-Traditional</span><span>Fine Line</span><span>Realism</span><span>Tribal</span><span>Ignorant Style</span><span>Blackout</span><span>Micro Tattoo</span>
-    <span>Blackwork</span><span>Traditional</span><span>Japanese Irezumi</span><span>Geometric</span><span>Watercolor</span><span>Neo-Traditional</span><span>Fine Line</span><span>Realism</span><span>Tribal</span><span>Ignorant Style</span><span>Blackout</span><span>Micro Tattoo</span>
-  </div>
-</div>
+  <section class="ink-intro-band" aria-label="About Inkspire">
+    <p>Less guesswork. <strong>Better-informed decisions.</strong></p>
+    <span>Practical reading for the art you carry.</span>
+  </section>
 
-<!-- TRUST BAR -->
-<div class="trust-bar">
-  <div class="trust-inner">
-    <div class="trust-item"><span>📚</span> Plain-language guides, no jargon</div>
-    <div class="trust-item"><span>✦</span> 12 styles covered in depth</div>
-    <div class="trust-item"><span>🛡️</span> Vetted aftercare products only</div>
-    <div class="trust-item"><span>🖤</span> Updated weekly</div>
-  </div>
-</div>
+  <section class="ink-section ink-featured" aria-labelledby="ink-featured-title">
+    <div class="ink-section-heading">
+      <div>
+        <p class="ink-eyebrow">Start with the essentials</p>
+        <h2 id="ink-featured-title">The guides worth<br><em>starting with.</em></h2>
+      </div>
+      <a class="ink-arrow-link" href="{{ site.baseurl }}/articles.html">Browse every guide <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="ink-feature-grid">
+      <a class="ink-feature-card ink-feature-card-dark" href="{{ site.baseurl }}/first-tattoo-prep.html">
+        <span class="ink-card-index">01 / BEFORE THE NEEDLE</span>
+        <span class="ink-card-symbol" aria-hidden="true">✳</span>
+        <span class="ink-card-title">Your first tattoo</span>
+        <span class="ink-card-copy">What to think through before the appointment, from preparation to the questions worth asking.</span>
+        <span class="ink-card-bottom">Read the guide <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="ink-feature-card" href="{{ site.baseurl }}/tattoo-cost-guide.html">
+        <span class="ink-card-index">02 / BUDGETING</span>
+        <span class="ink-card-symbol" aria-hidden="true">＄</span>
+        <span class="ink-card-title">Understand tattoo costs</span>
+        <span class="ink-card-copy">Shop minimums, hourly rates, deposits and the expenses that can be easy to miss.</span>
+        <span class="ink-card-bottom">Read the guide <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="ink-feature-card" href="{{ site.baseurl }}/aftercare-guide.html">
+        <span class="ink-card-index">03 / HEALING</span>
+        <span class="ink-card-symbol" aria-hidden="true">◌</span>
+        <span class="ink-card-title">Aftercare, made clear</span>
+        <span class="ink-card-copy">A practical starting point for caring for fresh ink and knowing when to seek professional advice.</span>
+        <span class="ink-card-bottom">Read the guide <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
 
-<!-- STYLES -->
-<section id="styles" class="section" aria-labelledby="stylesHeading">
-  <div class="wrap">
-    <div class="eyebrow">Find Your Aesthetic</div>
-    <h2 class="section-title" id="stylesHeading">TATTOO STYLES</h2>
-    <div class="styles-scroll" role="list">
-      <div class="style-pill" role="listitem">
-        <img src="https://images.unsplash.com/photo-1608270788029-458f9705a0b9?auto=format&fit=crop&w=400&h=500&q=80" alt="Blackwork wrist tattoo" loading="lazy">
-        <div class="style-pill-label"><div class="style-pill-name">BLACKWORK</div><div class="style-pill-count">Bold · Geometric · Timeless</div></div>
-      </div>
-      <div class="style-pill" role="listitem">
-        <img src="https://images.unsplash.com/photo-1562379825-415aea84ebcf?auto=format&fit=crop&w=400&h=500&q=80" alt="Traditional floral tattoo" loading="lazy">
-        <div class="style-pill-label"><div class="style-pill-name">TRADITIONAL</div><div class="style-pill-count">Classic · Bold · Iconic</div></div>
-      </div>
-      <div class="style-pill" role="listitem">
-        <img src="https://images.unsplash.com/photo-1594812332797-bec39ee15b47?auto=format&fit=crop&w=400&h=500&q=80" alt="Japanese back tattoo" loading="lazy">
-        <div class="style-pill-label"><div class="style-pill-name">JAPANESE</div><div class="style-pill-count">Flowing · Symbolic · Rich</div></div>
-      </div>
-      <div class="style-pill" role="listitem">
-        <img src="https://images.unsplash.com/photo-1600716741845-3291dc455e67?auto=format&fit=crop&w=400&h=500&q=80" alt="Geometric hand tattoo" loading="lazy">
-        <div class="style-pill-label"><div class="style-pill-name">GEOMETRIC</div><div class="style-pill-count">Precise · Sacred · Math</div></div>
-      </div>
-      <div class="style-pill" role="listitem">
-        <img src="https://images.unsplash.com/photo-1642522281779-ed72700fa41e?auto=format&fit=crop&w=400&h=500&q=80" alt="Fine line woman tattoo" loading="lazy">
-        <div class="style-pill-label"><div class="style-pill-name">FINE LINE</div><div class="style-pill-count">Delicate · Minimal · Elegant</div></div>
-      </div>
-      <div class="style-pill" role="listitem">
-        <img src="https://images.unsplash.com/photo-1597020976626-04261b0fac2a?auto=format&fit=crop&w=400&h=500&q=80" alt="Neo-traditional arm tattoo" loading="lazy">
-        <div class="style-pill-label"><div class="style-pill-name">NEO-TRAD</div><div class="style-pill-count">Modern · Detailed · Vivid</div></div>
-      </div>
+  <section class="ink-section ink-discover" id="styles" aria-labelledby="ink-discover-title">
+    <div class="ink-discover-copy">
+      <p class="ink-eyebrow">Find your direction</p>
+      <h2 id="ink-discover-title">Every style has<br><em>its own language.</em></h2>
+      <p>Learn what separates the major approaches, how they age, and what to look for when comparing artists' portfolios.</p>
+      <a class="ink-button ink-button-dark" href="{{ site.baseurl }}/articles.html">Explore all styles <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-</section>
+    <div class="ink-style-list">
+      <a href="{{ site.baseurl }}/blackwork-tattoo-guide.html"><span class="ink-style-no">01</span><span><strong>Blackwork</strong><small>Bold contrast · Graphic forms</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/fine-line-guide.html"><span class="ink-style-no">02</span><span><strong>Fine line</strong><small>Delicate lines · Quiet detail</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/japanese-tattoo-guide.html"><span class="ink-style-no">03</span><span><strong>Japanese</strong><small>Composition · Symbolism</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/traditional-vs-neo-traditional.html"><span class="ink-style-no">04</span><span><strong>Traditional &amp; neo-traditional</strong><small>Classic structure · Modern detail</small></span><span class="ink-style-arrow">↗</span></a>
+      <a href="{{ site.baseurl }}/watercolour-tattoos.html"><span class="ink-style-no">05</span><span><strong>Watercolour</strong><small>Colour · Painterly effects</small></span><span class="ink-style-arrow">↗</span></a>
+    </div>
+  </section>
 
-<!-- GALLERY -->
-<section id="gallery" class="section" style="background:var(--surface);" aria-labelledby="galleryHeading">
-  <div class="wrap">
-    <div class="eyebrow">Curated Inspiration</div>
-    <h2 class="section-title" id="galleryHeading">DESIGN GALLERY</h2>
-    <div class="gallery-filter" role="group" aria-label="Filter by style">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="blackwork">Blackwork</button>
-      <button class="filter-btn" data-filter="fine-line">Fine Line</button>
-      <button class="filter-btn" data-filter="japanese">Japanese</button>
-      <button class="filter-btn" data-filter="traditional">Traditional</button>
-    </div>
-    <div class="gallery-masonry" role="list">
-      <div class="g-item" data-style="blackwork" role="listitem">
-        <img src="https://images.unsplash.com/photo-1557130641-1b14718f096a?auto=format&fit=crop&w=600&q=80" alt="Black backpiece tattoo" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Backpiece</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
+  <section class="ink-library-preview" aria-labelledby="ink-latest-title">
+    <div class="ink-section ink-library-inner">
+      <div class="ink-section-heading">
+        <div><p class="ink-eyebrow">Keep exploring</p><h2 id="ink-latest-title">From the <em>library.</em></h2></div>
+        <a class="ink-arrow-link" href="{{ site.baseurl }}/articles.html">All guides <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="g-item" data-style="fine-line" role="listitem">
-        <img src="https://images.unsplash.com/photo-1542727365-19732a80dcfd?auto=format&fit=crop&w=500&q=80" alt="Back tattoo woman" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Back Art</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
-      </div>
-      <div class="g-item" data-style="blackwork" role="listitem">
-        <img src="https://images.unsplash.com/photo-1608270788029-458f9705a0b9?auto=format&fit=crop&w=500&q=80" alt="Blackwork wrist tattoo" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Wrist Blackwork</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
-      </div>
-      <div class="g-item" data-style="traditional" role="listitem">
-        <img src="https://images.unsplash.com/photo-1562379825-415aea84ebcf?auto=format&fit=crop&w=500&q=80" alt="Floral neck tattoo" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Floral Neck</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
-      </div>
-      <div class="g-item" data-style="fine-line" role="listitem">
-        <img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=500&q=80" alt="Arm tattoos with bracelet" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Arm Detail</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
-      </div>
-      <div class="g-item" data-style="blackwork" role="listitem">
-        <img src="https://images.unsplash.com/photo-1701269395744-32e3c1d11645?auto=format&fit=crop&w=500&q=80" alt="Man with full sleeve tattoo" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Full Sleeve</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
-      </div>
-      <div class="g-item" data-style="japanese" role="listitem">
-        <img src="https://images.unsplash.com/photo-1594812332797-bec39ee15b47?auto=format&fit=crop&w=500&q=80" alt="Japanese back tattoo" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Japanese Back</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
-      </div>
-      <div class="g-item" data-style="fine-line" role="listitem">
-        <img src="https://images.unsplash.com/photo-1597020976626-04261b0fac2a?auto=format&fit=crop&w=500&q=80" alt="Fine line arm tattoo" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Arm Piece</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
-      </div>
-      <div class="g-item" data-style="fine-line" role="listitem">
-        <img src="https://images.unsplash.com/photo-1597852075234-fd721ac361d3?auto=format&fit=crop&w=500&q=80" alt="Tattooed hands" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Hand Tattoo</span><a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="g-save">📌 Save</a></div>
+      {% assign all_guides = site.pages | where: "layout", "article" %}
+      {% assign dated_guides = all_guides | where_exp: "g", "g.date" | sort: "date" | reverse %}
+      {% assign undated_guides = all_guides | where_exp: "g", "g.date == nil" %}
+      {% assign guides = dated_guides | concat: undated_guides %}
+      <div class="ink-guide-grid">
+        {% for guide in guides limit:6 %}
+        <article class="ink-guide-card">
+          <a class="ink-guide-card-link" href="{{ site.baseurl }}{{ guide.url }}">
+            <span class="ink-guide-card-top"><span>{{ guide.article_tag | default: guide.category | default: "Tattoo guide" }}</span><span aria-hidden="true">↗</span></span>
+            <h3>{{ guide.title }}</h3>
+            <p>{{ guide.description | default: "Explore this practical tattoo guide from Inkspire." | truncate: 132 }}</p>
+            <span class="ink-guide-meta">{{ guide.read_time | default: "Guide" }}{% if guide.category %}<span aria-hidden="true"> · </span>{{ guide.category }}{% endif %}</span>
+          </a>
+        </article>
+        {% endfor %}
       </div>
     </div>
-    <div style="text-align:center;margin-top:2rem;">
-      <a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="btn btn-outline">View 500+ Pins on Pinterest ↗</a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- FEATURED ARTICLE -->
-<section class="section" aria-labelledby="featuredHeading">
-  <div class="wrap">
-    <div class="eyebrow">Editor's Pick</div>
-    <h2 class="section-title" id="featuredHeading" style="margin-bottom:1.5rem;">FEATURED GUIDE</h2>
-    <article class="featured-article">
-      <div class="featured-img">
-        <img src="https://images.unsplash.com/photo-1642522281779-ed72700fa41e?auto=format&fit=crop&w=800&q=80" alt="Woman with tattoos — fine line guide" loading="lazy">
-      </div>
-      <div class="featured-body">
-        <div class="featured-tag">Complete Guide · 12 min read</div>
-        <h3 class="featured-title">HOW TO CHOOSE YOUR FIRST TATTOO STYLE</h3>
-        <p class="featured-excerpt">Blackwork or watercolor? Fine line or traditional? This guide breaks down every major style with pricing, artist tips, and what to expect in the chair — so your first tattoo is exactly right.</p>
-        <div class="featured-meta"><span>12 min read</span><span>·</span><span>Beginner Guide</span><span>·</span><span>Updated Oct 2025</span></div>
-        <a href="fine-line-guide.html" class="featured-read">Read Full Guide</a>
-      </div>
-    </article>
-  </div>
-</section>
+  <section class="ink-bottom-cta">
+    <p class="ink-eyebrow">Your next step</p>
+    <h2>Curiosity looks good<br><em>on everyone.</em></h2>
+    <p>Browse the complete library and take the time to make an informed choice.</p>
+    <a class="ink-button ink-button-light" href="{{ site.baseurl }}/articles.html">Visit the guide library <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
 
-<!-- BLOG -->
-<section id="blog" class="section" style="background:var(--surface);" aria-labelledby="blogHeading">
-  <div class="wrap">
-    <div class="eyebrow">Knowledge Hub</div>
-    <h2 class="section-title" id="blogHeading">TATTOO GUIDES</h2>
-    <div class="blog-grid">
-      <article class="blog-card">
-        <div class="blog-thumb"><img src="https://live.staticflickr.com/65535/52664878201_c4175f047d_z.jpg" alt="tattooed person waiting" loading="lazy"></div>
-        <div class="blog-body">
-          <div class="blog-tag">Advice</div>
-          <h3 class="blog-title">HOW TO PREPARE FOR YOUR FIRST TATTOO APPOINTMENT</h3>
-          <p class="blog-excerpt">Artist selection tips, hydration guidelines, wardrobe advice, and pre-appointment meal planning.</p>
-          <div class="blog-footer"><div class="blog-meta"><span>6 min</span><span>·</span><span>First Timers</span></div><a href="first-tattoo-prep.html" class="blog-read">Read →</a></div>
-        </div>
-      </article>
-      <article class="blog-card">
-        <div class="blog-thumb"><img src="https://live.staticflickr.com/65535/52302686837_bddd4d7f59_z.jpg" alt="dense colourful leg tattoos" loading="lazy"></div>
-        <div class="blog-body">
-          <div class="blog-tag">Education</div>
-          <h3 class="blog-title">TATTOO REMOVAL AND COVER-UPS: WHAT YOUR OPTIONS ARE</h3>
-          <p class="blog-excerpt">Laser removal breakdowns and cover-up design tips for your old ink.</p>
-          <div class="blog-footer"><div class="blog-meta"><span>8 min</span><span>·</span><span>Fixing Mistakes</span></div><a href="tattoo-coverup-removal.html" class="blog-read">Read →</a></div>
-        </div>
-      </article>
-      <article class="blog-card">
-        <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1552627019-947c3789ffb5?auto=format&fit=crop&w=600&h=340&q=80" alt="black and grey tattoo work" loading="lazy"></div>
-        <div class="blog-body">
-          <div class="blog-tag">Style Guide</div>
-          <h3 class="blog-title">BLACKWORK TATTOOS: THE ULTIMATE BOLD STYLE GUIDE</h3>
-          <p class="blog-excerpt">Ancient origins, sub-genres like geometry and tribal, session expectations, and healing tips.</p>
-          <div class="blog-footer"><div class="blog-meta"><span>9 min</span><span>·</span><span>Bold Styles</span></div><a href="blackwork-tattoo-guide.html" class="blog-read">Read →</a></div>
-        </div>
-      </article>
-      <article class="blog-card">
-        <div class="blog-thumb"><img src="https://live.staticflickr.com/65535/52561627575_ff94a01718_z.jpg" alt="traditional colour tattoos" loading="lazy"></div>
-        <div class="blog-body">
-          <div class="blog-tag">Style Guide</div>
-          <h3 class="blog-title">TRADITIONAL VS NEO-TRADITIONAL TATTOOS: WHAT'S THE DIFFERENCE?</h3>
-          <p class="blog-excerpt">Historical roots of American traditional and the artistic evolution of neo-traditional.</p>
-          <div class="blog-footer"><div class="blog-meta"><span>6 min</span><span>·</span><span>Style Deep-Dive</span></div><a href="traditional-vs-neo-traditional.html" class="blog-read">Read →</a></div>
-        </div>
-      </article>
-      <article class="blog-card">
-        <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1701269395744-32e3c1d11645?auto=format&fit=crop&w=600&h=340&q=80" alt="tattooed person portrait" loading="lazy"></div>
-        <div class="blog-body">
-          <div class="blog-tag">Inspiration</div>
-          <h3 class="blog-title">MATCHING TATTOOS: IDEAS FOR COUPLES, FRIENDS AND FAMILY</h3>
-          <p class="blog-excerpt">Romantic puzzle pieces, friendship botanical stems, and family heritage symbols for your shared ink.</p>
-          <div class="blog-footer"><div class="blog-meta"><span>6 min</span><span>·</span><span>Ideas</span></div><a href="matching-tattoos.html" class="blog-read">Read →</a></div>
-        </div>
-      </article>
-      <article class="blog-card">
-        <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1600716741845-3291dc455e67?auto=format&fit=crop&w=600&h=340&q=80" alt="symbolic emblem tattoo" loading="lazy"></div>
-        <div class="blog-body">
-          <div class="blog-tag">Meaning</div>
-          <h3 class="blog-title">TATTOO SYMBOLISM: WHAT POPULAR DESIGNS ACTUALLY MEAN</h3>
-          <p class="blog-excerpt">Doves, lions, broken chains and roses carry meanings older than tattooing — and some combinations quietly contradict each other.</p>
-          <div class="blog-footer"><div class="blog-meta"><span>9 min</span><span>·</span><span>Symbolism</span></div><a href="tattoo-symbolism-meanings.html" class="blog-read">Read →</a></div>
-        </div>
-      </article>
-    </div>
-    <div style="text-align:center;margin-top:2.5rem;">
-      <a href="articles.html" class="btn btn-outline">View All Guides →</a>
-    </div>
-    <p class="affiliate-note">* Affiliate links — we earn a small commission at no extra cost to you. It keeps this site free.</p>
+<footer class="ink-footer">
+  <div class="ink-footer-top">
+    <a class="ink-wordmark ink-wordmark-footer" href="{{ site.baseurl }}/">INK<span>SPIRE</span><i aria-hidden="true">✳</i></a>
+    <p>Tattoo culture, explained with care.</p>
+    <a href="{{ site.baseurl }}/articles.html">Explore the library ↗</a>
   </div>
-</section>
-
-<!-- NEWSLETTER -->
-<section id="about" class="newsletter" aria-labelledby="nlHeading">
-  <div class="newsletter-inner">
-    <div>
-      <div class="newsletter-eyebrow">Stay Inspired</div>
-      <h2 class="newsletter-title" id="nlHeading">WEEKLY INK DROP</h2>
-      <p class="newsletter-sub">Fresh tattoo inspiration, style guides, and aftercare tips every Thursday. No spam — just ink.</p>
-    </div>
-    <div>
-      <form class="newsletter-form" onsubmit="handleSub(event)">
-        <input type="email" class="newsletter-input" id="subEmail" placeholder="your@email.com" required autocomplete="email" aria-label="Email address">
-        <button type="submit" class="btn btn-primary">Subscribe</button>
-      </form>
-      <p id="subMsg" style="font-size:.8rem;color:var(--accent);margin-top:.6rem;min-height:1.2em;"></p>
-      <p class="newsletter-note">Join 3,200+ subscribers. Unsubscribe anytime.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="footer-logo">
-        <a href="index.html" class="logo-mark" aria-label="Inkspire home">
-          <div class="logo-icon"><svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M11 3L11 19M7 7Q11 3 15 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="19" r="2.2" fill="#fff"/><line x1="7" y1="13" x2="15" y2="13" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-          <div class="logo-text">INK<em>SPIRE</em></div>
-        </a>
-      </div>
-      <p class="footer-tagline">Tattoo inspiration, style guides and artist advice — from choosing a design to aftercare.</p>
-      <div class="footer-social">
-        <a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="social-btn" aria-label="Pinterest">P</a>
-        <a href="#" class="social-btn" aria-label="Instagram">IG</a>
-        <a href="#" class="social-btn" aria-label="TikTok">TK</a>
-      </div>
-    </div>
-    <div class="footer-col"><h4>Explore</h4><ul><li><a href="#styles">Tattoo Styles</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#blog">Articles</a></li><li><a href="#shop">Shop</a></li></ul></div>
-    <div class="footer-col"><h4>Styles</h4><ul><li><a href="#styles">Blackwork</a></li><li><a href="#styles">Traditional</a></li><li><a href="#styles">Japanese</a></li><li><a href="#styles">Geometric</a></li><li><a href="#styles">Fine Line</a></li><li><a href="#styles">Neo-Traditional</a></li></ul></div>
-    <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="affiliate-disclosure.html">Affiliate Disclosure</a></li><li><a href="terms-of-use.html">Terms of Use</a></li><li><a href="mailto:buildsenseit@gmail.com">Contact</a></li></ul></div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2025 Inkspire. All rights reserved.</p>
-    <p>Affiliate Disclosure: We earn from qualifying Amazon purchases.</p>
-    <p style="font-size:.68rem;color:rgba(237,229,216,.25);">Photography: Unsplash (free license)</p>
+  <div class="ink-footer-bottom">
+    <span>© {{ site.time | date: "%Y" }} Inkspire. All rights reserved.</span>
+    <nav aria-label="Legal and site links">
+      <a href="{{ site.baseurl }}/affiliate-disclosure.html">Affiliate disclosure</a>
+      <a href="{{ site.baseurl }}/privacy-policy.html">Privacy policy</a>
+      <a href="{{ site.baseurl }}/terms-of-use.html">Terms of use</a>
+    </nav>
+    <span>As an Amazon Associate I earn from qualifying purchases.</span>
   </div>
 </footer>
-
-<a href="https://www.pinterest.com/PinTastic00/" target="_blank" rel="noopener" class="pin-float" aria-label="Follow on Pinterest">
-  <span aria-hidden="true">📌</span> Follow on Pinterest
-</a>
-
-<script>
-const toggle=document.getElementById('navToggle'),nav=document.getElementById('navLinks');
-toggle.addEventListener('click',()=>{const o=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',o);toggle.textContent=o?'✕':'☰';});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded',false);toggle.textContent='☰';}));
-document.querySelectorAll('.filter-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f=btn.dataset.filter;
-    document.querySelectorAll('.g-item').forEach(item=>{
-      const show=f==='all'||item.dataset.style===f;
-      item.style.opacity=show?'1':'0.2';
-      item.style.pointerEvents=show?'auto':'none';
-    });
-  });
-});
-function handleSub(e){e.preventDefault();const em=document.getElementById('subEmail').value;document.getElementById('subMsg').textContent='✓ Thanks! '+em+' is on the list.';e.target.reset();}
-</script>

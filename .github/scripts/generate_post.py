@@ -425,9 +425,18 @@ def add_to_homepage(topic, excerpt, keep=6):
         '      </article>\n'
     )
 
+    # The redesigned homepage builds its card grid with Liquid, looping over
+    # site.pages where layout == article, newest first. A new article appears
+    # there on the next build with no edit from this script, so there is
+    # nothing to insert and nothing to trim. The hardcoded path below is kept
+    # for the older markup in case the grid is ever reverted.
+    if '<div class="ink-guide-grid">' in html:
+        print("Homepage builds its grid from Liquid, nothing to insert")
+        return
+
     anchor = '<div class="blog-grid">\n'
     if anchor not in html:
-        print("Could not find blog grid on homepage — skipping")
+        print("Could not find a homepage grid to update, skipping")
         return
     html = html.replace(anchor, anchor + card, 1)
 
