@@ -91,6 +91,30 @@ TOPIC_POOL = [
      "https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=1400&q=80", "full tattoo sleeve in progress"),
     ("Script and Lettering Tattoos: Fonts, Placement and Mistakes", "script-tattoo-guide", "Style Guide", "7 min", "Lettering",
      "https://images.unsplash.com/photo-1608270788029-458f9705a0b9?auto=format&fit=crop&w=1400&q=80", "lettering tattoo on a forearm"),
+
+    # --- Added 2026-12-11. The pool had six topics left, about six weeks.
+    #
+    # These six lean towards queries someone types when they are close to
+    # spending money, because the site earns from Amazon links and most of the
+    # existing guides are pure information.
+    #
+    # THE IMAGES ARE DELIBERATELY REPEATED. The rule in CLAUDE.md is never to
+    # add a photo nobody has looked at, and these three are the only ones
+    # verified by eye. A correct repeated photo beats a unique unverified one:
+    # this pool once illustrated the Japanese guide with a plate of fish and
+    # chips, at HTTP 200. Swap in unique photos as you view them, one at a time.
+    ("Tattoo Numbing Cream: Does It Work, and Should You Use It?", "tattoo-numbing-cream", "Advice", "7 min", "First Timers",
+     "https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1400&q=80", "tattoo artist outlining a forearm piece in a studio"),
+    ("Tattoo Aftercare Products: What You Actually Need", "tattoo-aftercare-products", "Aftercare", "8 min", "Maintenance",
+     "https://live.staticflickr.com/7548/16058781110_029032b185_b.jpg", "tattoo artist reworking an existing forearm piece"),
+    ("Tattoo Healing Stages: What to Expect Week by Week", "tattoo-healing-stages", "Aftercare", "8 min", "Maintenance",
+     "https://images.unsplash.com/photo-1552627019-947c3789ffb5?auto=format&fit=crop&w=1400&q=80", "black and grey tattoo work on an arm"),
+    ("Sun and Tattoos: How to Stop Your Ink Fading", "tattoo-sun-protection", "Aftercare", "7 min", "Maintenance",
+     "https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=1400&q=80", "tattoo artist outlining a forearm piece in a studio"),
+    ("How to Choose a Tattoo Design You Will Not Regret", "choosing-a-tattoo-design", "Advice", "8 min", "First Timers",
+     "https://images.unsplash.com/photo-1552627019-947c3789ffb5?auto=format&fit=crop&w=1400&q=80", "black and grey tattoo work on an arm"),
+    ("Tattoo Tipping: How Much to Tip and When", "tattoo-tipping-guide", "Advice", "5 min", "Budgeting",
+     "https://live.staticflickr.com/7548/16058781110_029032b185_b.jpg", "tattoo artist reworking an existing forearm piece"),
 ]
 
 AMAZON_PRODUCTS = [
@@ -107,6 +131,52 @@ AMAZON_PRODUCTS = [
      "img": "https://images.pexels.com/photos/9775222/pexels-photo-9775222.jpeg?auto=compress&cs=tinysrgb&w=200",
      "desc": "Long-term moisturiser to keep ink vibrant."},
 ]
+
+
+def image_is_portrait(url):
+    """True if the image is taller than it is wide.
+
+    Article heroes are cropped to 21:9 by .article-hero in style.css, so a
+    portrait photo shows only about a third of its height, through the middle.
+    Two pool images were 819x1024; one rendered as a headless torso shot on a
+    live page. Reading the file header costs a few KB, not the whole image.
+    """
+    try:
+        response = requests.get(url, timeout=15, stream=True)
+        if response.status_code != 200:
+            return False
+        head = response.raw.read(65536, decode_content=True)
+        response.close()
+    except Exception:
+        return False
+
+    if head[1:4] == b"PNG" and len(head) >= 24:
+        width = int.from_bytes(head[16:20], "big")
+        height = int.from_bytes(head[20:24], "big")
+        return height > width
+
+    # JPEG: walk the segment markers to the start-of-frame, which holds the size.
+    i = 2
+    while i + 9 < len(head):
+        if head[i] != 0xFF:
+            i += 1
+            continue
+        marker = head[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3):
+            height = int.from_bytes(head[i + 5:i + 7], "big")
+            width = int.from_bytes(head[i + 7:i + 9], "big")
+            return height > width
+        if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        i += 2 + int.from_bytes(head[i + 2:i + 4], "big")
+
+    return False  # header unreadable: never reject on a guess
+
+
+def image_is_usable(url):
+    """Live, and the right shape for a 21:9 hero."""
+    return image_is_live(url) and not image_is_portrait(url)
 
 
 def image_is_live(url):
@@ -159,11 +229,12 @@ FALLBACK_IMAGES = [
 def resolve_hero(topic):
     """Keep the topic's verified image, or swap in a fallback if it has rotted."""
     title, slug, tag, read_time, category, hero_image, hero_alt = topic
-    if image_is_live(hero_image):
+    if image_is_usable(hero_image):
         return topic
+    reason = "has rotted" if not image_is_live(hero_image) else "is portrait: crops badly at 21:9"
     pool = random.sample(FALLBACK_IMAGES, len(FALLBACK_IMAGES))
-    url, alt = next(((u, a) for u, a in pool if image_is_live(u)), pool[0])
-    print(f"Hero for '{slug}' has rotted — substituting a fallback")
+    url, alt = next(((u, a) for u, a in pool if image_is_usable(u)), pool[0])
+    print(f"Hero for '{slug}' {reason} — substituting a fallback")
     # The alt text travels with the image, never with the old topic.
     return (title, slug, tag, read_time, category, url, alt)
 

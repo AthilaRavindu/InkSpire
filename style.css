@@ -231,7 +231,10 @@ button{cursor:pointer;font-family:inherit;}
    Used by: aftercare-guide, tattoo-trends, find-tattoo-artist,
             fine-line-guide, and any future article pages.
    ============================================================ */
-.article-hero{width:100%;aspect-ratio:21/9;object-fit:cover;max-height:420px;}
+/* object-position matches .hero-photo above. Without it the crop centres on
+   a portrait photo's midpoint and decapitates the subject: a 819x1024 hero
+   shows only 34% of its height here. 30% keeps faces and upper bodies. */
+.article-hero{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 30%;max-height:420px;}
 .article-wrap{max-width:780px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
 .article-tag{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;}
 .article-title{font-family:var(--font-d);font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:.03em;margin-bottom:1rem;}
