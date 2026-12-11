@@ -61,7 +61,11 @@ updated: "2026-12-07"
 
 Body is raw HTML — `<p>` and `<h2>`, no Markdown. British spelling
 ("colour", "watercolour"). Warm, direct, second person. Do not open an article
-by restating its own title.
+by restating its own title. Headings are sentence case, never ALL CAPS.
+
+One exception to British spelling: the search terms inside `amazon.com` affiliate
+URLs stay American ("moisturizer", "color"), because that is what shoppers on a
+US store type. Prose stays British.
 
 ## The business
 
