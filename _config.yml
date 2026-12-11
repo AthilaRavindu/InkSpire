@@ -29,6 +29,9 @@ plugins:
 exclude:
   - README.md
   - OVERVIEW.md
+  - AGENTS.md
+  - CONTENT-PLAN.md
+  - .claude/
   - "*.sh"
   - Gemfile
   - Gemfile.lock

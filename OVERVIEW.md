@@ -11,8 +11,10 @@ A tattoo guide site that runs itself, with Claude agents watching what it publis
 ## The project
 
 The site publishes tattoo guides and earns through Amazon Associates links.
-A weekly automation writes a new article by itself; the agents below exist
-because nothing was reading what it wrote before it went live.
+A weekly automation writes a new article by itself. The agents below exist
+because nothing was reading what it wrote before it went live — and that is now
+structurally impossible, because the bot opens a pull request instead of
+publishing.
 
 **Where it stands:** 16 guides, ~17,000 words. Pinterest was the only traffic
 source and has been ruled out as the engine, so the site is betting on Google
@@ -44,26 +46,57 @@ became unreachable.
 
 ### Automation (GitHub Actions, no Claude)
 
-- **`auto-content.yml`** — Mondays, Google Gemini writes an article and commits
-  it straight to `main`. Lands late afternoon or evening UTC, not at 08:00.
-- **`verify-site.yml`** — on every push, catches a UTF-8 BOM or missing front
-  matter. A BOM makes Jekyll serve a page as raw text *while still returning
-  HTTP 200*, which once broke every page on the site for three weeks.
+- **`auto-content.yml`** — Mondays, Google Gemini writes an article. It then
+  has to pass the publish gate, and only then does it open a **pull request**.
+  It no longer commits to `main`, so nothing the bot writes is live until you
+  merge it. Lands late afternoon or evening UTC, not at 08:00.
+- **`verify-site.yml`** — on every push and pull request, runs the publish
+  gate's own tests and then the gate itself.
+
+### The publish gate
+
+One file, `.github/scripts/publish_gate.py`, is the technical check for
+everything. Run it yourself any time:
+
+```
+python .github/scripts/publish_gate.py
+```
+
+It needs no API key and no internet. It blocks a UTF-8 BOM, missing front
+matter, a broken internal link, an unfinished `TODO`, an affiliate link with no
+disclosure, and unbalanced Liquid. It warns about thin pages, ALL CAPS
+headings and American spellings without blocking them.
+
+`.github/scripts/test_publish_gate.py` feeds the gate twenty deliberately
+broken pages and checks it refuses nineteen of them, so the gate cannot quietly
+stop working.
+
+**What it cannot do:** see a hero image (it never touches the network), build
+the site (there is no Ruby here), or judge whether the writing is any good.
+Those still need a person or an agent that looks.
+
+Full detail, including the handoffs and what to do when a stage fails, is in
+`AGENTS.md`.
 
 ---
 
 ## The agents
 
-Five live in `.claude/agents/` and run when you open a Claude Code session in
+Seven live in `.claude/agents/` and run when you open a Claude Code session in
 this repo. Call them by name: *"run publish-check"*.
+
+They hand work to each other in a line — evidence, then a plan, then a draft,
+then a review — and **none of them can publish.** You merge.
 
 | Agent | What it does |
 |---|---|
-| **post-reviewer** | Reads what the Monday bot published. Fetches the hero image and checks it really shows a tattoo, plus front matter, spelling, stray Markdown. |
-| **publish-check** | Read-only sweep: BOMs, front matter, dead links, orphan pages, broken images, GA tag. |
-| **seo-auditor** | Titles, descriptions, headings, internal linking, keyword overlap, content gaps. Read-only. |
-| **article-writer** | Drafts a new guide in the house voice and front matter. Verifies its own output. Does not push. |
-| **monetisation** | Revenue strategy. Starts from the fact that the site has no traffic source, so its first job is choosing a channel — not optimising links. Free options first, UI-level steps, no invented numbers. |
+| **search-performance** | Reads a Search Console or GA4 CSV you downloaded and says what the site actually ranks for. It cannot fetch the data itself, so it will tell you which button to click. The only agent working from measurements. |
+| **content-strategist** | Decides what to write next and why, and writes the brief. Owns `CONTENT-PLAN.md`. Will tell you not to write something, which is often the right answer. |
+| **article-writer** | Drafts a guide from a brief in the house voice. Asks for a brief rather than picking its own topic. Must pass the gate; cannot approve its own work. |
+| **post-reviewer** | Reviews the bot's pull request before you merge it. Fetches the hero image and checks it really shows a tattoo, then checks the facts and the padding — the things the gate cannot. Gives one verdict: merge, merge after fixes, or do not merge. |
+| **seo-auditor** | Whether a page matches what a searcher wants, plus internal linking and keyword overlap. Read-only. |
+| **monetisation** | Revenue strategy, starting from the fact that there is no proven traffic yet. Free options first, UI-level steps, no invented numbers. |
+| **publish-check** | Runs the gate and reports what it *cannot* check mechanically, clearly marked as unverified rather than fine. Read-only. |
 
 ### Scheduled cloud agent
 

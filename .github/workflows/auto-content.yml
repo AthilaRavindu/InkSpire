@@ -1,16 +1,34 @@
 name: Weekly Content Automation
 
+# This job used to run the generator and then "git add -A && git push" straight
+# to main. Whatever Gemini produced was public before a single check ran, and
+# verify-site.yml only noticed afterwards. One article went out illustrated
+# with a plate of fish and chips.
+#
+# It now opens a pull request instead. The generator runs, publish_gate.py has
+# to pass, and only then does the branch get pushed. Merging is a human click.
+#
+# Known limitation, stated here so nobody relies on something that is not true:
+# a push or PR made with GITHUB_TOKEN does not trigger other workflows, so
+# verify-site.yml will NOT run automatically on this PR. The gate step below is
+# the automated check. To get CI on the PR as well, push any commit to the
+# branch yourself, or run verify-site.yml from the Actions tab against it.
+
 on:
   schedule:
-    # Every Monday at 8:00 AM UTC
+    # Monday 08:00 UTC. GitHub's shared cron queue runs late and the real
+    # commit times have landed anywhere from 14:46 to 21:11 UTC, so do not
+    # schedule anything downstream that assumes a morning finish.
     - cron: '0 8 * * 1'
-  workflow_dispatch:  # Manual trigger from GitHub Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   generate-content:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     steps:
       - name: Checkout repository
@@ -29,10 +47,59 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python .github/scripts/generate_post.py
 
-      - name: Commit new content
+      - name: List what the generator changed
+        id: changed
         run: |
-          git config --global user.name "Inkspire Bot"
-          git config --global user.email "buildsenseit@gmail.com"
-          git add -A
-          git diff --staged --quiet || git commit -m "Auto: weekly content $(date +'%Y-%m-%d')"
-          git push
+          # Only .html is gated and committed. used_topics.json is gitignored
+          # on purpose; the generator's os.path.exists() check is what actually
+          # stops a topic being written twice.
+          files=$(git status --porcelain -- '*.html' | awk '{print $2}' | sort)
+          if [ -z "$files" ]; then
+            echo "The generator produced no HTML changes. Nothing to publish."
+            echo "empty=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "empty=false" >> "$GITHUB_OUTPUT"
+          echo "Changed:"
+          echo "$files" | sed 's/^/  /'
+          # shellcheck disable=SC2086
+          echo "files=$(echo $files | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+      - name: Publish gate
+        if: steps.changed.outputs.empty == 'false'
+        run: |
+          echo "Gating: ${{ steps.changed.outputs.files }}"
+          python .github/scripts/publish_gate.py ${{ steps.changed.outputs.files }}
+
+      - name: Keep the draft when the gate fails
+        if: failure() && steps.changed.outputs.empty == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rejected-draft
+          path: ${{ steps.changed.outputs.files }}
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Open a pull request
+        if: steps.changed.outputs.empty == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          branch="bot/weekly-$(date +'%Y-%m-%d')"
+
+          # Re-running the job on the same day must not create a second branch
+          # or a duplicate article.
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "Branch $branch already exists on the remote. Nothing to do."
+            exit 0
+          fi
+
+          git config user.name  "Inkspire Bot"
+          git config user.email "buildsenseit@gmail.com"
+          git checkout -b "$branch"
+          git add -- ${{ steps.changed.outputs.files }}
+          git commit -m "Auto: weekly content $(date +'%Y-%m-%d')"
+          git push origin "$branch"
+
+          gh pr create             --base main             --head "$branch"             --title "Auto: weekly content $(date +'%Y-%m-%d')"             --body-file .github/weekly-pr-body.md
