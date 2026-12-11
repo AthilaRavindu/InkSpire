@@ -3,7 +3,18 @@
 {%- if site.pinterest_verify %}
 <meta name="p:domain_verify" content="{{ site.pinterest_verify }}">
 {%- endif %}
-<meta property="og:image" content="{{ page.hero_image | default: site.url | append: site.baseurl | append: '/assets/og-default.jpg' }}">
+{%- comment -%}
+  Liquid applies filters left to right, so the previous one-liner here ran
+  `append` even when `page.hero_image` was set: the default filter passed the
+  image URL through and the appends then glued "/InkSpire/assets/og-default.jpg"
+  onto the end of it, giving every page a broken og:image. The fallback pointed
+  at a file that does not exist either - there is no assets/ directory - and an
+  og:image that 404s is worse than none, so pages without a hero now emit no
+  tag and let {% seo %} decide.
+{%- endcomment -%}
+{%- if page.hero_image %}
+<meta property="og:image" content="{{ page.hero_image }}">
+{%- endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
