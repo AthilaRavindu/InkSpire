@@ -361,11 +361,11 @@ button{cursor:pointer;font-family:inherit;}
 .ink-intro-band p { font-family:var(--ink-serif); font-size:clamp(1.05rem,2vw,1.5rem); }
 .ink-intro-band strong { font-weight:700; }
 .ink-intro-band>span { color:#6b6a63; font-size:.74rem; }
-.ink-section { max-width:1320px; margin:0 auto; padding:clamp(76px,9vw,126px) clamp(20px,5vw,76px); }
+.ink-section { background:var(--ink-paper); max-width:1320px; margin:0 auto; padding:clamp(76px,9vw,126px) clamp(20px,5vw,76px); }
 .ink-section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:44px; }
 .ink-eyebrow { margin-bottom:15px; color:var(--ink-stone-dark); font-size:.67rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; }
 .ink-section h2, .ink-bottom-cta h2 { margin:0; color:#1b1b19; font-family:var(--ink-display); font-size:clamp(3.5rem,7vw,6.5rem); font-weight:400; line-height:.87; text-transform:uppercase; }
-.ink-section h2 em { color:#8d8a82; }
+.ink-section h2 em { color:#6f6d66; }
 .ink-arrow-link { display:inline-flex; gap:18px; align-items:center; padding-bottom:8px; border-bottom:1px solid #aaa69d; color:#242421; font-size:.78rem; white-space:nowrap; }
 .ink-arrow-link span { font-size:1rem; }
 .ink-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid #d2cdc3; border-bottom:1px solid #d2cdc3; }
@@ -421,7 +421,7 @@ button{cursor:pointer;font-family:inherit;}
 .ink-library-hero h1 { font-size:clamp(5rem,12vw,10rem); }
 .ink-library-hero>p:not(.ink-kicker) { max-width:570px; color:#c5c1b8; font-size:1rem; line-height:1.8; }
 .ink-library-count { display:flex; justify-content:space-between; gap:20px; margin-top:70px; padding-top:15px; border-top:1px solid var(--ink-line); color:#929087; font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; }
-.ink-library-content { max-width:1320px; margin:0 auto; padding:64px clamp(20px,5vw,76px) 110px; }
+.ink-library-content { background:var(--ink-paper); max-width:1320px; margin:0 auto; padding:64px clamp(20px,5vw,76px) 110px; }
 .ink-library-toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:24px; }
 .ink-library-toolbar h2 { margin:0; font-family:var(--ink-display); font-size:clamp(2.4rem,4vw,3.6rem); font-weight:400; line-height:1; text-transform:uppercase; }
 .ink-search-label { display:grid; gap:8px; min-width:min(100%,330px); color:#686760; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; }
@@ -503,4 +503,17 @@ button{cursor:pointer;font-family:inherit;}
 }
 @media(prefers-reduced-motion:reduce) {
   .ink-button, .ink-guide-card, .ink-style-arrow, .ink-header-cta { transition:none; }
+}
+
+/* Visible keyboard focus. currentColor adapts to the surface the control sits
+   on, so one rule covers both the paper sections and the black ones. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
 }
