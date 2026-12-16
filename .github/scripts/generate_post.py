@@ -64,9 +64,9 @@ TOPIC_POOL = [
     ("Watercolour Tattoos: Everything You Need to Know", "watercolour-tattoos", "Style Guide", "8 min", "Inspiration",
      "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=1400&q=80", "watercolour tattoo art"),
     ("Traditional vs Neo-Traditional Tattoos: What's the Difference?", "traditional-vs-neo-traditional", "Style Guide", "6 min", "Style Deep-Dive",
-     "https://live.staticflickr.com/65535/52561627575_ff94a01718_b.jpg", "traditional colour tattoos"),
+     "https://images.unsplash.com/photo-1608270788029-458f9705a0b9?auto=format&fit=crop&w=1400&q=80", "small script tattoos along a forearm"),
     ("How Much Does a Tattoo Cost? 2025 Pricing Guide", "tattoo-cost-guide", "Advice", "5 min", "Budgeting",
-     "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=1400&q=80", "tattoo studio pricing"),
+     "https://live.staticflickr.com/7548/16058781110_029032b185_b.jpg", "tattoo artist wiping a detailed black and grey piece mid-session"),
     ("Tattoo Ink Colours: Which Last Longest and Why", "tattoo-ink-colours", "Education", "7 min", "Ink & Colour",
      "https://images.unsplash.com/photo-1562379825-415aea84ebcf?auto=format&fit=crop&w=1400&q=80", "colourful tattoo ink"),
     ("Geometric Tattoos: Style Guide and Artist Tips", "geometric-tattoos", "Style Guide", "8 min", "Design",
@@ -76,7 +76,7 @@ TOPIC_POOL = [
     ("Tattoo Touch-Ups: When, Why, and How Much They Cost", "tattoo-touch-up-guide", "Aftercare", "6 min", "Maintenance",
      "https://live.staticflickr.com/7548/16058781110_029032b185_b.jpg", "artist reworking a tattoo"),
     ("Small Tattoo Ideas That Actually Age Well", "small-tattoo-ideas", "Inspiration", "7 min", "Ideas",
-     "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1400&q=80", "small minimalist tattoo"),
+     "https://images.unsplash.com/photo-1542727365-19732a80dcfd?auto=format&fit=crop&w=1400&q=80", "small fine-line botanical band around a wrist"),
     ("Blackwork Tattoos: The Ultimate Bold Style Guide", "blackwork-tattoo-guide", "Style Guide", "9 min", "Bold Styles",
      "https://images.unsplash.com/photo-1552627019-947c3789ffb5?auto=format&fit=crop&w=1400&q=80", "black and grey tattoo work"),
     ("Does Getting a Tattoo Hurt? Pain Chart by Body Part", "tattoo-pain-chart", "Advice", "7 min", "First Timers",
@@ -206,7 +206,17 @@ def image_is_live(url):
 
 
 # Every URL in TOPIC_POOL and below has been opened and looked at. That is the
-# only check that works here. Keyword search was tried and abandoned: the
+# only check that works here.
+#
+# AUDITED 16 Dec 2026. The sentence above was true when each URL went in and
+# false by the time anyone checked, because an ID that gets reassigned keeps
+# returning HTTP 200 with a valid image. Three entries had rotted or died:
+#   photo-1598300042247  -> a grey upholstered armchair
+#   photo-1596462502278  -> a flatlay of makeup brushes and lipstick
+#   flickr 52561627575   -> 403, gone
+# All three were live. None of them was a tattoo. image_is_usable() cannot see
+# this and never will, so re-view this list roughly every two months - download
+# each URL and actually look at it. "It returns 200" is not the check. Keyword search was tried and abandoned: the
 # public-domain pools return a canoe for "traditional tattoo", a digital skull
 # for "tattoo artist" and a basket of sweet potatoes for "getting a tattoo".
 # Each fallback carries its OWN alt text. Substituting a picture while keeping
